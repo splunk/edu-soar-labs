@@ -39,7 +39,7 @@ def decision_1(action=None, success=None, container=None, results=None, handle=N
         return
 
     # check for 'else' condition 2
-    add_to_list_1(action=action, success=success, container=container, results=results, handle=handle)
+    add_finding_or_investigation_note_2(action=action, success=success, container=container, results=results, handle=handle)
 
     return
 
@@ -82,7 +82,7 @@ def add_finding_or_investigation_note_1(action=None, success=None, container=Non
         if finding_data_item[0] is not None:
             parameters.append({
                 "id": finding_data_item[0],
-                "title": "Automated Analysis",
+                "title": "Automated Analysis Results",
                 "content": "File has been observed before",
             })
 
@@ -97,6 +97,40 @@ def add_finding_or_investigation_note_1(action=None, success=None, container=Non
     ################################################################################
 
     phantom.act("add finding or investigation note", parameters=parameters, name="add_finding_or_investigation_note_1", assets=["builtin_mc_connector"])
+
+    return
+
+
+@phantom.playbook_block()
+def add_finding_or_investigation_note_2(action=None, success=None, container=None, results=None, handle=None, filtered_artifacts=None, filtered_results=None, custom_function=None, loop_state_json=None, **kwargs):
+    phantom.debug("add_finding_or_investigation_note_2() called")
+
+    # phantom.debug('Action: {0} {1}'.format(action['name'], ('SUCCEEDED' if success else 'FAILED')))
+
+    finding_data = phantom.collect2(container=container, datapath=["finding:id"])
+
+    parameters = []
+
+    # build parameters list for 'add_finding_or_investigation_note_2' call
+    for finding_data_item in finding_data:
+        if finding_data_item[0] is not None:
+            parameters.append({
+                "id": finding_data_item[0],
+                "title": "Automated Analysis Results",
+                "content": "File has not been observed before",
+            })
+
+    ################################################################################
+    ## Custom Code Start
+    ################################################################################
+
+    # Write your custom code here...
+
+    ################################################################################
+    ## Custom Code End
+    ################################################################################
+
+    phantom.act("add finding or investigation note", parameters=parameters, name="add_finding_or_investigation_note_2", assets=["builtin_mc_connector"], callback=add_to_list_1)
 
     return
 
