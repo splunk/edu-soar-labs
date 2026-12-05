@@ -36,7 +36,7 @@
                 }
             ],
             "globalCustomCode": "def result_csv(result_list):\n    simple_list = []\n    for item in result_list:\n        simple_list.append(item[0])\n    dedup = list(dict.fromkeys(simple_list))\n    return \", \".join(dedup)\n\n",
-            "hash": "cda9f60ce1fc440e17b71e5e5436032648aad279",
+            "hash": "5e046b2cb23b55ae18e4db4304075e1d69167480",
             "nodes": {
                 "0": {
                     "data": {
@@ -58,7 +58,7 @@
                     "type": "start",
                     "warnings": {},
                     "x": 920,
-                    "y": 199.9999999999996
+                    "y": 199.99999999999955
                 },
                 "1": {
                     "data": {
@@ -97,7 +97,7 @@
                     "errors": {},
                     "id": "10",
                     "type": "code",
-                    "userCode": "\n    # Write your custom code here...\n    phantom.debug(geolocate_ip_1_result_data )\n    result_list__result_list = result_csv(geolocate_ip_1_result_data)\n    phantom.debug(result_list__result_list)\n\n",
+                    "userCode": "\n    # Write your custom code here...\n    phantom.debug(geolocate_ip_1_result_data)\n    result_list__result_list = result_csv(geolocate_ip_1_result_data)\n    phantom.debug(result_list__result_list)\n\n",
                     "warnings": {},
                     "x": 900,
                     "y": 620
@@ -303,7 +303,7 @@
                     "errors": {},
                     "id": "8",
                     "type": "enterpriseSecurity",
-                    "userCode": "\n    # Write your custom code here...\n#    val = result_csv(geolocate_ip_1_result_data)\n#    parameters = []\n#    parameters.append({\n#        \"pairs\": [\n#            {\"name\": \"Datacenters\", \"value\": val}\n#        ],\n#        \"incident_id\": finding_data_item[0],\n#    })\n\n",
+                    "userCode": "\n    # Write your custom code here...\n    phantom.debug(parameters)\n\n#    phantom.debug(geolocate_ip_1_result_data)\n\n#    val = result_csv(geolocate_ip_1_result_data)\n#    parameters = []\n#    parameters.append({\n#        \"pairs\": [\n#            {\"name\": \"Datacenters\", \"value\": val}\n#        ],\n#        \"incident_id\": finding_data_item[0],\n#    })\n\n",
                     "warnings": {},
                     "x": 900,
                     "y": 760
@@ -325,7 +325,7 @@
         "schema": "5.0.24",
         "version": "8.5.0.249"
     },
-    "create_time": "2026-11-26T01:59:21.622935+00:00",
+    "create_time": "2026-12-05T01:06:11.335598+00:00",
     "draft_mode": false,
     "labels": [
         "es_soar_integration"

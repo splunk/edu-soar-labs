@@ -118,6 +118,10 @@ def set_custom_fields_1(action=None, success=None, container=None, results=None,
     ################################################################################
 
     # Write your custom code here...
+    phantom.debug(parameters)
+
+#    phantom.debug(geolocate_ip_1_result_data)
+
 #    val = result_csv(geolocate_ip_1_result_data)
 #    parameters = []
 #    parameters.append({
@@ -151,7 +155,7 @@ def result_list(action=None, success=None, container=None, results=None, handle=
     ################################################################################
 
     # Write your custom code here...
-    phantom.debug(geolocate_ip_1_result_data )
+    phantom.debug(geolocate_ip_1_result_data)
     result_list__result_list = result_csv(geolocate_ip_1_result_data)
     phantom.debug(result_list__result_list)
 
